@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pocket Classroom - یادگیری آفلاین</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="stars"></div>
+        <div class="twinkling"></div>
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark custom-navbar sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <div class="logo-container">
+                    <i class="fas fa-graduation-cap logo-icon"></i>
+                    <span class="logo-text" data-translate="appTitle">Pocket Classroom</span>
+                </div>
+            </a>
+            
+            <div class="d-flex align-items-center">
+                <!-- Language Toggle -->
+                <button class="btn btn-language" id="languageToggle">
+                    <i class="fas fa-language"></i>
+                    <span data-translate="language">EN/FA</span>
+                </button>
+                
+                <!-- Theme Toggle -->
+                <button class="btn btn-theme" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-view="library">
+                            <div class="nav-icon">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <span data-translate="library">Library</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-view="author">
+                            <div class="nav-icon">
+                                <i class="fas fa-edit"></i>
+                            </div>
+                            <span data-translate="author">Author</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-view="learn">
+                            <div class="nav-icon">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <span data-translate="learn">Learn</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container my-4 main-content">
+        <!-- Library View -->
+        <section id="library-view" class="view active">
+            <div class="view-header">
+                <div class="header-content">
+                    <h1 class="page-title">
+                        <i class="fas fa-book-open title-icon"></i>
+                        <span data-translate="myCapsules">My Learning Capsules</span>
+                    </h1>
+                    <p class="page-subtitle" data-translate="libraryDesc">Create and manage your learning capsules</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-primary-glow me-2" id="newCapsuleBtn">
+                        <i class="fas fa-plus btn-icon"></i>
+                        <span data-translate="newCapsule">New Capsule</span>
+                    </button>
+                    <button class="btn btn-secondary-glow" id="importJsonBtn">
+                        <i class="fas fa-file-import btn-icon"></i>
+                        <span data-translate="import">Import JSON</span>
+                    </button>
+                    <input type="file" id="importFileInput" accept=".json" style="display: none;">
+                </div>
+            </div>
+            
+            <div id="capsulesGrid" class="capsules-grid">
+                <!-- Dynamic content -->
+            </div>
+            
+            <div id="emptyState" class="empty-state">
+                <div class="empty-state-content">
+                    <div class="empty-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3 data-translate="noCapsules">No learning capsules yet</h3>
+                    <p data-translate="createFirst">Create your first capsule to get started!</p>
+                    <button class="btn btn-primary-glow" id="emptyNewCapsuleBtn">
+                        <i class="fas fa-plus btn-icon"></i>
+                        <span data-translate="createCapsule">Create New Capsule</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Author View -->
+        <section id="author-view" class="view">
+            <div class="view-header">
+                <div class="header-content">
+                    <h1 class="page-title">
+                        <i class="fas fa-edit title-icon"></i>
+                        <span data-translate="authorCapsule">Author Capsule</span>
+                    </h1>
+                    <p class="page-subtitle" data-translate="authorDesc">Create amazing learning content</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-outline-glow me-2" id="cancelEditBtn">
+                        <i class="fas fa-times btn-icon"></i>
+                        <span data-translate="cancel">Cancel</span>
+                    </button>
+                    <button class="btn btn-success-glow" id="saveCapsuleBtn">
+                        <i class="fas fa-save btn-icon"></i>
+                        <span data-translate="saveCapsule">Save Capsule</span>
+                    </button>
+                </div>
+            </div>
+            
+            <form id="capsuleForm" class="capsule-form">
+                <!-- Meta Information -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <i class="fas fa-info-circle section-icon"></i>
+                        <h3 data-translate="basicInfo">Basic Information</h3>
+                    </div>
+                    <div class="section-content">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="title" class="form-label">
+                                        <span data-translate="title">Title</span> *
+                                    </label>
+                                    <input type="text" class="form-control modern-input" id="title" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="subject" class="form-label" data-translate="subject">Subject</label>
+                                    <input type="text" class="form-control modern-input" id="subject">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="level" class="form-label" data-translate="level">Level</label>
+                                    <select class="form-select modern-input" id="level">
+                                        <option value="Beginner" data-translate="beginner">Beginner</option>
+                                        <option value="Intermediate" data-translate="intermediate">Intermediate</option>
+                                        <option value="Advanced" data-translate="advanced">Advanced</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-group">
+                                    <label for="description" class="form-label" data-translate="description">Description</label>
+                                    <textarea class="form-control modern-input" id="description" rows="3"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notes Editor -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <i class="fas fa-sticky-note section-icon"></i>
+                            <h3 data-translate="notes">Notes</h3>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-outline-glow" id="addNoteBtn">
+                            <i class="fas fa-plus btn-icon"></i>
+                            <span data-translate="addNote">Add Note</span>
+                        </button>
+                    </div>
+                    <div class="section-content">
+                        <div class="form-group">
+                            <textarea class="form-control modern-input notes-textarea" id="notesText" rows="6" 
+                                      data-translate-placeholder="notesPlaceholder"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flashcards Editor -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <i class="fas fa-layer-group section-icon"></i>
+                            <h3 data-translate="flashcards">Flashcards</h3>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-outline-glow" id="addFlashcardBtn">
+                            <i class="fas fa-plus btn-icon"></i>
+                            <span data-translate="addFlashcard">Add Flashcard</span>
+                        </button>
+                    </div>
+                    <div class="section-content">
+                        <div id="flashcardsEditor" class="flashcards-editor">
+                            <!-- Dynamic content -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quiz Editor -->
+                <div class="form-section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <i class="fas fa-question-circle section-icon"></i>
+                            <h3 data-translate="quiz">Quiz Questions</h3>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-outline-glow" id="addQuestionBtn">
+                            <i class="fas fa-plus btn-icon"></i>
+                            <span data-translate="addQuestion">Add Question</span>
+                        </button>
+                    </div>
+                    <div class="section-content">
+                        <div id="quizEditor" class="quiz-editor">
+                            <!-- Dynamic content -->
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <!-- Learn View -->
+        <section id="learn-view" class="view">
+            <div class="view-header">
+                <div class="header-content">
+                    <h1 class="page-title">
+                        <i class="fas fa-brain title-icon"></i>
+                        <span data-translate="learnMode">Learn Mode</span>
+                    </h1>
+                    <p class="page-subtitle" data-translate="learnDesc">Study and test your knowledge</p>
+                </div>
+                <div class="header-actions">
+                    <select class="form-select modern-input capsule-selector" id="capsuleSelector">
+                        <option value="" data-translate="selectCapsule">Select a capsule...</option>
+                    </select>
+                    <button class="btn btn-outline-glow" id="exportCurrentBtn">
+                        <i class="fas fa-file-export btn-icon"></i>
+                        <span data-translate="export">Export</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="learnContent" class="learn-content">
+                <!-- Capsule Info -->
+                <div class="capsule-header">
+                    <div class="capsule-info">
+                        <h2 id="learnTitle" class="capsule-title"></h2>
+                        <div class="capsule-meta">
+                            <span id="learnSubject" class="capsule-badge subject"></span>
+                            <span id="learnLevel" class="capsule-badge level"></span>
+                        </div>
+                        <p id="learnDescription" class="capsule-description"></p>
+                    </div>
+                </div>
+
+                <!-- Tabs -->
+                <div class="learn-tabs-container">
+                    <ul class="nav modern-tabs" id="learnTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#notesTab" type="button">
+                                <i class="fas fa-sticky-note tab-icon"></i>
+                                <span data-translate="notes">Notes</span>
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#flashcardsTab" type="button">
+                                <i class="fas fa-layer-group tab-icon"></i>
+                                <span data-translate="flashcards">Flashcards</span>
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#quizTab" type="button">
+                                <i class="fas fa-question-circle tab-icon"></i>
+                                <span data-translate="quiz">Quiz</span>
+                            </button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content">
+                        <!-- Notes Tab -->
+                        <div class="tab-pane fade show active" id="notesTab">
+                            <div class="notes-container">
+                                <div class="search-container">
+                                    <i class="fas fa-search search-icon"></i>
+                                    <input type="text" class="form-control modern-input search-input" 
+                                           id="notesSearch" data-translate-placeholder="searchNotes">
+                                </div>
+                                <div id="notesContent" class="notes-content">
+                                    <!-- Dynamic content -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Flashcards Tab -->
+                        <div class="tab-pane fade" id="flashcardsTab">
+                            <div class="flashcards-learn-container">
+                                <div class="flashcard-learn" id="flashcard">
+                                    <div class="flashcard-learn-inner">
+                                        <div class="flashcard-learn-front">
+                                            <div class="flashcard-content">
+                                                <h3 id="flashcardFront"></h3>
+                                                <small class="hint-text" data-translate="clickToFlip">Click to flip</small>
+                                            </div>
+                                        </div>
+                                        <div class="flashcard-learn-back">
+                                            <div class="flashcard-content">
+                                                <h3 id="flashcardBack"></h3>
+                                                <small class="hint-text" data-translate="clickToFlip">Click to flip</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="flashcard-controls">
+                                    <div class="controls-top">
+                                        <button class="btn btn-control" id="prevFlashcardBtn">
+                                            <i class="fas fa-arrow-left"></i>
+                                            <span data-translate="previous">Previous</span>
+                                        </button>
+                                        <span id="flashcardCounter" class="counter">0/0</span>
+                                        <button class="btn btn-control" id="nextFlashcardBtn">
+                                            <span data-translate="next">Next</span>
+                                            <i class="fas fa-arrow-right"></i>
+                                        </button>
+                                    </div>
+                                    <div class="controls-bottom">
+                                        <button class="btn btn-success-mark" id="markKnownBtn">
+                                            <i class="fas fa-check"></i>
+                                            <span data-translate="markKnown">Mark Known</span>
+                                        </button>
+                                        <button class="btn btn-danger-mark" id="markUnknownBtn">
+                                            <i class="fas fa-times"></i>
+                                            <span data-translate="markUnknown">Mark Unknown</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quiz Tab -->
+                        <div class="tab-pane fade" id="quizTab">
+                            <div id="quizContent" class="quiz-content">
+                                <!-- Dynamic content -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="learnEmptyState" class="empty-state">
+                <div class="empty-state-content">
+                    <div class="empty-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 data-translate="selectToLearn">Select a capsule to start learning</h3>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="modern-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <div class="footer-logo">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span data-translate="appTitle">Pocket Classroom</span>
+                    </div>
+                    <p class="footer-text">&copy; 2024 Pocket Classroom. All rights reserved.</p>
+                </div>
+                <div class="footer-actions">
+                    <button class="btn btn-footer" id="shortcutsBtn" data-bs-toggle="modal" data-bs-target="#shortcutsModal">
+                        <i class="fas fa-keyboard"></i>
+                        <span data-translate="keyboardShortcuts">Keyboard Shortcuts</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shortcuts Modal -->
+    <div class="modal fade modern-modal" id="shortcutsModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-keyboard me-2"></i>
+                        <span data-translate="keyboardShortcuts">Keyboard Shortcuts</span>
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="shortcuts-grid">
+                        <div class="shortcut-item">
+                            <kbd>Space</kbd>
+                            <span data-translate="flipFlashcard">Flip flashcard</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>←</kbd> / <kbd>→</kbd>
+                            <span data-translate="navigateFlashcards">Navigate flashcards</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>[</kbd> / <kbd>]</kbd>
+                            <span data-translate="switchTabs">Switch between tabs</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>Ctrl/Cmd + S</kbd>
+                            <span data-translate="saveCapsule">Save capsule</span>
+                        </div>
+                        <div class="shortcut-item">
+                            <kbd>Esc</kbd>
+                            <span data-translate="cancel">Cancel</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast for notifications -->
+    <div class="toast-container position-fixed top-0 end-0 p-3">
+        <div id="notificationToast" class="toast modern-toast" role="alert">
+            <div class="toast-header">
+                <i class="fas fa-bell me-2"></i>
+                <strong class="me-auto" data-translate="notification">Notification</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+            </div>
+            <div class="toast-body" id="toastMessage"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="js/storage.js"></script>
+    <script type="module" src="js/library.js"></script>
+    <script type="module" src="js/author.js"></script>
+    <script type="module" src="js/learn.js"></script>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
